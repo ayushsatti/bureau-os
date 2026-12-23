@@ -1,6 +1,10 @@
 # Bureau
 
-A local AI agent for running a small business, built by [Ayush Satti](https://github.com/ayushsatti).
+A local AI agent for running a small business.
+
+[▶ Watch the launch film with sound (0:34)](https://cdn.jsdelivr.net/gh/ayushsatti/bureau-os@914aabddffed4d861cfe36b8f25d6e0dbccab8c7/docs/media/bureau-launch.mp4)
+
+[![Bureau launch film showing how agents follow up on unpaid deposits](docs/media/bureau-launch.webp)](https://cdn.jsdelivr.net/gh/ayushsatti/bureau-os@914aabddffed4d861cfe36b8f25d6e0dbccab8c7/docs/media/bureau-launch.mp4)
 
 [Download for Windows x64](https://github.com/ayushsatti/bureau-os/releases/download/v1.1.0/Bureau-Portable-1.1.0-win-x64.zip) · [Release notes](https://github.com/ayushsatti/bureau-os/releases/tag/v1.1.0) · [Build from source](#build-from-source) · [Contribute](CONTRIBUTING.md)
 
