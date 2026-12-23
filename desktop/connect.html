@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'"><title>Use a hosted Bureau</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:24px;background:#e4e4e0;color:#231e1e;font:15px/1.45 "Segoe UI Variable","Segoe UI",system-ui,sans-serif}
+.win{background:#f5f4ef;border-radius:28px;padding:24px;display:grid;gap:14px}h1{margin:0;font-size:20px;font-weight:600;letter-spacing:-.02em}p{margin:0;color:#8e8e8a;font-size:14px}
+input{width:100%;font:inherit;padding:10px 14px;border-radius:18px;border:1px solid transparent;background:#eeeeeb}input:focus{outline:none;border-color:#231e1e;background:#fff}
+.row{display:flex;gap:10px;justify-content:flex-end}button{font:inherit;font-weight:500;height:40px;padding:0 18px;border-radius:20px;border:0;background:#e7e7e3;cursor:pointer}
+button.go{background:#0a0a0a;color:#f5f4ef}.err{color:#c93434;font-size:13px;min-height:18px}
+</style></head><body><form class="win" id="f"><h1>Use a hosted Bureau</h1><p>Open your own Bureau server in this window instead of running it on this computer.</p>
+<input id="u" type="url" placeholder="https://os.yourbusiness.com" required autofocus><div class="err" id="e" role="alert"></div>
+<div class="row"><button type="button" id="local">Run on this computer</button><button class="go" type="submit">Connect</button></div></form>
+<script>
+const q=new URLSearchParams(location.search);document.getElementById("u").value=q.get("url")||"";
+const err=document.getElementById("e");
+document.getElementById("f").addEventListener("submit",async(ev)=>{ev.preventDefault();err.textContent="Checking…";const r=await window.bureauDesktop.connect(document.getElementById("u").value.trim());if(r&&!r.ok)err.textContent=r.error;});
+document.getElementById("local").addEventListener("click",()=>window.bureauDesktop.connect("local"));
+</script></body></html>

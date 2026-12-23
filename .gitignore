@@ -1,0 +1,17 @@
+node_modules
+dist
+data
+.env
+screenshots
+release
+
+.env.*
+!.env.example
+*.sqlite*
+*.db
+*.log
+*.zip
+*.pem
+*.key
+*.pfx
+bureau.env

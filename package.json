@@ -1,0 +1,148 @@
+{
+  "name": "bureau-os",
+  "version": "1.1.0",
+  "description": "A local AI workspace for running a small business with Claude Code or Codex.",
+  "author": "Ayush Satti (https://github.com/ayushsatti)",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:server": "tsx watch server/index.ts",
+    "dev:web": "vite --config web/vite.config.ts",
+    "build": "vite build --config web/vite.config.ts && node scripts/build-server.mjs",
+    "start": "node --disable-warning=ExperimentalWarning dist/server.js",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "e2e": "node tests/e2e/screenshots.mjs",
+    "test:render": "node tests/render/check.mjs",
+    "desktop": "npm run build && electron .",
+    "dist:win": "npm run build && electron-builder --win nsis portable --x64",
+    "dist:mac": "npm run build && electron-builder --mac dmg",
+    "dist:linux": "npm run build && electron-builder --linux AppImage",
+    "icon": "python3 scripts/make-icon.py",
+    "preview:record": "tsx preview/record.ts",
+    "preview:build": "vite build --config preview/vite.config.ts && node -e \"require('fs').copyFileSync('web/public/icon.svg','preview/dist/icon.svg')\"",
+    "preview:check": "node preview/check.mjs"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "@fastify/cookie": "^11.1.6",
+    "@fastify/rate-limit": "^11.3.1",
+    "@fastify/static": "^11.0.0",
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "fastify": "^5.12.10",
+    "jose": "^6.3.1",
+    "nodemailer": "^11.1.0",
+    "openai": "^7.81.0",
+    "stripe": "^23.4.0",
+    "web-push": "^4.0.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter-tight": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
+    "@types/node": "^26.6.12",
+    "@types/nodemailer": "^8.0.2",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/web-push": "^3.6.4",
+    "@vitejs/plugin-react": "^6.4.0",
+    "dompurify": "^3.5.2",
+    "electron": "^44.13.3",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "jsdom": "^31.3.0",
+    "marked": "^18.4.4",
+    "playwright": "^1.66.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "main": "desktop/main.mjs",
+  "productName": "Bureau",
+  "build": {
+    "appId": "com.bureau.desktop",
+    "productName": "Bureau",
+    "copyright": "Bureau, created by Ayush Satti",
+    "directories": {
+      "output": "release",
+      "buildResources": "desktop/build"
+    },
+    "asar": false,
+    "files": [
+      "THIRD-PARTY-NOTICES.txt",
+      "LICENSE",
+      "package.json",
+      "CREDITS.md",
+      "desktop/**/*",
+      "dist/**/*",
+      "vendor/**/*",
+      "!**/*.map",
+      "!data/**",
+      "!release/**"
+    ],
+    "npmRebuild": true,
+    "win": {
+      "icon": "desktop/build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "Bureau-${version}-${arch}-${target}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "Bureau",
+      "menuCategory": false,
+      "installerIcon": "desktop/build/icon.ico",
+      "uninstallerIcon": "desktop/build/icon.ico",
+      "installerHeaderIcon": "desktop/build/icon.ico",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "Bureau-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "Bureau-Portable-${version}.${ext}"
+    },
+    "mac": {
+      "icon": "desktop/build/icon.png",
+      "category": "public.app-category.business"
+    },
+    "linux": {
+      "icon": "desktop/build/icon.png",
+      "category": "Office"
+    },
+    "electronLanguages": [
+      "en-US",
+      "en-GB"
+    ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ayushsatti/bureau-os.git"
+  },
+  "homepage": "https://github.com/ayushsatti/bureau-os"
+}

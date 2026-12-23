@@ -1,0 +1,9 @@
+{
+  "name": "Marketing Skills for AI Agents",
+  "author": "Corey Haines",
+  "repo": "https://github.com/coreyhaines31/marketingskills",
+  "license": "MIT",
+  "license_file": "LICENSE",
+  "fetched": "2026-12-23",
+  "note": "SKILL.md files copied unchanged from skills/<name>/SKILL.md. Reference files they link to are not included; Bureau adds a short note telling agents to use the Company brief in their place."
+}
